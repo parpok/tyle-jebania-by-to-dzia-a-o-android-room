@@ -25,7 +25,7 @@ class LocalPersonRepository(private val personDao: PersonDao) : PersonRepository
 
     // Contract: You must have a function called getAllPeopleStream().
     // How I do it: I'll ask the personDao (the pantry) to get all items.
-    override fun getAllPeopleStream(): Flow<List<Person>> = personDao.getAll() as Flow<List<Person>>
+    override fun getAllPeopleStream(): Flow<List<Person>> = personDao.getAll()
 
     // Contract: You must have a function called getPeopleByIDSteam().
     // How I do it: I'll ask the personDao to get an item by its ID.

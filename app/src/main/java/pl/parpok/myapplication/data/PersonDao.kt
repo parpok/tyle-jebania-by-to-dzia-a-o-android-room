@@ -10,13 +10,13 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PersonDao {
     @Query("SELECT * FROM persons")
-    fun getAll(): List<Person>
+    fun getAll(): Flow<List<Person>>
 
     @Query("SELECT * FROM persons WHERE id = :id")
     fun getById(id: Int): Flow<Person?>
 
     @Query("SELECT * FROM persons WHERE name = :name")
-    fun getByName(name: String): List<Person>
+    fun getByName(name: String): Flow<List<Person>>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(person: Person)
